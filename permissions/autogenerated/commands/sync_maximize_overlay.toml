@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-sync-maximize-overlay"
+description = "Enables the sync_maximize_overlay command without any pre-configured scope."
+commands.allow = ["sync_maximize_overlay"]
+
+[[permission]]
+identifier = "deny-sync-maximize-overlay"
+description = "Denies the sync_maximize_overlay command without any pre-configured scope."
+commands.deny = ["sync_maximize_overlay"]

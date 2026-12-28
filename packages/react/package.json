@@ -1,0 +1,19 @@
+{
+  "name": "tauri-plugin-titlebar-react",
+  "version": "0.1.0",
+  "description": "Declarative React titlebar components for tauri-plugin-titlebar",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./style.css": "./src/titlebar.css"
+  },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "@tauri-apps/api": "^2",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  }
+}

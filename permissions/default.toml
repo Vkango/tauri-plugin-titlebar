@@ -1,0 +1,6 @@
+[default]
+description = "Default permissions for the titlebar plugin"
+permissions = [
+    "allow-sync-maximize-overlay",
+    "allow-get-platform-info",
+]
