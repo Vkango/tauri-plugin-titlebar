@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(all(target_os = "windows", feature = "snap-layout"))]
 mod imp {
     use std::cell::RefCell;
     use std::collections::HashMap;
@@ -268,11 +268,11 @@ pub fn sync_maximize_overlay<R: tauri::Runtime>(
     height: f64,
     visible: bool,
 ) -> Result<(), String> {
-    #[cfg(target_os = "windows")]
+    #[cfg(all(target_os = "windows", feature = "snap-layout"))]
     {
         imp::sync_overlay(window, x, y, width, height, visible)
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(not(all(target_os = "windows", feature = "snap-layout")))]
     {
         let _ = (window, x, y, width, height, visible);
         Ok(())

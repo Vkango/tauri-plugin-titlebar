@@ -9,6 +9,7 @@ export interface TitleBarContextValue {
   maximized: boolean;
   focused: boolean;
   trafficLightInset: number;
+  snapLayoutEnabled: boolean;
 }
 
 export const TitleBarContext = createContext<TitleBarContextValue | null>(null);

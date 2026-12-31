@@ -18,6 +18,7 @@ const props = withDefaults(
 
 const realPlatform = ref<TitleBarPlatform>(detectPlatform());
 const trafficLightInset = ref(realPlatform.value === 'macos' ? 78 : 78);
+const snapLayoutEnabled = ref(false);
 const maximized = ref(false);
 const focused = ref(true);
 
@@ -33,14 +34,18 @@ provide(TITLEBAR_KEY, {
   maximized,
   focused,
   trafficLightInset,
+  snapLayoutEnabled,
 });
 
 onMounted(async () => {
   try {
-    const info = await invoke<{ os: TitleBarPlatform; trafficLightLeftInset: number }>(
-      'plugin:titlebar|get_platform_info'
-    );
+    const info = await invoke<{
+      os: TitleBarPlatform;
+      trafficLightLeftInset: number;
+      snapLayoutEnabled?: boolean;
+    }>('plugin:titlebar|get_platform_info');
     realPlatform.value = info.os;
+    snapLayoutEnabled.value = Boolean(info.snapLayoutEnabled);
     if (info.trafficLightLeftInset > 0) {
       trafficLightInset.value = info.trafficLightLeftInset;
     }

@@ -22,6 +22,7 @@ export function TitleBar({
 }: TitleBarProps) {
   const [realPlatform, setRealPlatform] = useState<TitleBarPlatform>(() => detectPlatform());
   const [trafficLightInset, setTrafficLightInset] = useState(78);
+  const [snapLayoutEnabled, setSnapLayoutEnabled] = useState(false);
   const [maximized, setMaximized] = useState(false);
   const [focused, setFocused] = useState(true);
 
@@ -34,11 +35,14 @@ export function TitleBar({
 
     (async () => {
       try {
-        const info = await invoke<{ os: TitleBarPlatform; trafficLightLeftInset: number }>(
-          'plugin:titlebar|get_platform_info'
-        );
+        const info = await invoke<{
+          os: TitleBarPlatform;
+          trafficLightLeftInset: number;
+          snapLayoutEnabled?: boolean;
+        }>('plugin:titlebar|get_platform_info');
         if (!active) return;
         setRealPlatform(info.os);
+        setSnapLayoutEnabled(Boolean(info.snapLayoutEnabled));
         if (info.trafficLightLeftInset > 0) {
           setTrafficLightInset(info.trafficLightLeftInset);
         }
@@ -81,8 +85,9 @@ export function TitleBar({
       maximized,
       focused,
       trafficLightInset,
+      snapLayoutEnabled,
     }),
-    [activePlatform, realPlatform, isPreviewing, maximized, focused, trafficLightInset]
+    [activePlatform, realPlatform, isPreviewing, maximized, focused, trafficLightInset, snapLayoutEnabled]
   );
 
   const mergedStyle: CSSProperties = {

@@ -9,6 +9,7 @@ export interface TitleBarContext {
   maximized: Ref<boolean>;
   focused: Ref<boolean>;
   trafficLightInset: Ref<number>;
+  snapLayoutEnabled: Ref<boolean>;
 }
 
 export const TITLEBAR_KEY: InjectionKey<TitleBarContext> = Symbol('tauri-plugin-titlebar');

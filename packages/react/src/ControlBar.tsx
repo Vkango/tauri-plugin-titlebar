@@ -21,6 +21,7 @@ export interface ControlBarProps {
   beforeMinimize?: ActionGuard;
   beforeMaximize?: ActionGuard;
   beforeClose?: ActionGuard;
+  snapLayout?: boolean;
   className?: string;
   renderMinimize?: () => ReactNode;
   renderMaximize?: (state: { maximized: boolean }) => ReactNode;
@@ -32,6 +33,7 @@ export function ControlBar({
   beforeMinimize,
   beforeMaximize,
   beforeClose,
+  snapLayout = true,
   className,
   renderMinimize,
   renderMaximize,
@@ -44,6 +46,8 @@ export function ControlBar({
   const syncRafRef = useRef(0);
   const ctxRef = useRef(ctx);
   ctxRef.current = ctx;
+  const snapLayoutPropRef = useRef(snapLayout);
+  snapLayoutPropRef.current = snapLayout;
 
   const [snapHover, setSnapHover] = useState(false);
   const [snapActive, setSnapActive] = useState(false);
@@ -52,11 +56,16 @@ export function ControlBar({
     if (syncRafRef.current) return;
     syncRafRef.current = requestAnimationFrame(() => {
       syncRafRef.current = 0;
-      const btn = maxBtnElRef.current;
       const current = ctxRef.current;
+      if (!current.snapLayoutEnabled) return;
+      const btn = maxBtnElRef.current;
       const isRealWindows = current.realPlatform === 'windows';
       const visible = Boolean(
-        isRealWindows && btn && current.platform === 'windows' && !current.isPreviewing
+        snapLayoutPropRef.current &&
+          isRealWindows &&
+          btn &&
+          current.platform === 'windows' &&
+          !current.isPreviewing
       );
       const rect = btn?.getBoundingClientRect();
 
@@ -156,7 +165,7 @@ export function ControlBar({
 
   useEffect(() => {
     syncOverlay();
-  }, [ctx.platform, ctx.isPreviewing, syncOverlay]);
+  }, [ctx.platform, ctx.isPreviewing, ctx.snapLayoutEnabled, snapLayout, syncOverlay]);
 
   const maxBtnClass = [
     'tb-ctrl-btn',

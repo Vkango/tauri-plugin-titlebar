@@ -12,6 +12,18 @@ Declarative dynamic titlebar plugin for Tauri v2.
 - `packages/react/` — Standalone React 18/19 package (`tauri-plugin-titlebar-react`)
 - `examples/basic-tabs/` — Runnable Tauri v2 + Vue 3 tabs-in-titlebar example
 
+## Cargo Features
+
+- `snap-layout` *(enabled by default)*: Enables the native Windows 11 Snap Layouts overlay child `HWND` (`WS_EX_NOREDIRECTIONBITMAP` + `HTMAXBUTTON`). Pulls in `windows-sys` only on Windows.
+
+To disable the extra child `HWND` (and drop the `windows-sys` dependency):
+
+```toml
+tauri-plugin-titlebar = { version = "0.1", default-features = false }
+```
+
+You can also toggle it per-window from the frontend via `<ControlBar :snap-layout="false" />` (Vue) or `<ControlBar snapLayout={false} />` (React).
+
 ## Run the Example
 
 ```powershell

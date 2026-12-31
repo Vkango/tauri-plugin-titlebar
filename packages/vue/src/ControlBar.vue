@@ -7,11 +7,17 @@ import { TITLEBAR_KEY } from './context';
 
 export type ActionGuard = () => boolean | void | Promise<boolean | void>;
 
-const props = defineProps<{
-  beforeMinimize?: ActionGuard;
-  beforeMaximize?: ActionGuard;
-  beforeClose?: ActionGuard;
-}>();
+const props = withDefaults(
+  defineProps<{
+    beforeMinimize?: ActionGuard;
+    beforeMaximize?: ActionGuard;
+    beforeClose?: ActionGuard;
+    snapLayout?: boolean;
+  }>(),
+  {
+    snapLayout: true,
+  }
+);
 
 const ctx = inject(TITLEBAR_KEY);
 const maxBtnEl = ref<HTMLElement | null>(null);
@@ -49,10 +55,15 @@ function syncOverlay() {
   if (syncRaf) return;
   syncRaf = requestAnimationFrame(() => {
     syncRaf = 0;
+    if (!ctx?.snapLayoutEnabled.value) return;
     const btn = maxBtnEl.value;
-    const isRealWindows = ctx?.realPlatform.value === 'windows';
+    const isRealWindows = ctx.realPlatform.value === 'windows';
     const visible = Boolean(
-      isRealWindows && btn && ctx?.platform.value === 'windows' && !ctx?.isPreviewing.value
+      props.snapLayout &&
+        isRealWindows &&
+        btn &&
+        ctx.platform.value === 'windows' &&
+        !ctx.isPreviewing.value
     );
     const rect = btn?.getBoundingClientRect();
 
@@ -116,7 +127,7 @@ onMounted(async () => {
 });
 
 watch(
-  () => [ctx?.platform.value, ctx?.isPreviewing.value],
+  () => [ctx?.platform.value, ctx?.isPreviewing.value, ctx?.snapLayoutEnabled.value, props.snapLayout],
   () => syncOverlay()
 );
 

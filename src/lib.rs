@@ -12,16 +12,19 @@ pub struct PlatformInfo {
     pub os: &'static str,
     pub traffic_light_left_inset: f64,
     pub native_controls_on_left: bool,
+    pub snap_layout_enabled: bool,
 }
 
 #[tauri::command]
 fn get_platform_info() -> PlatformInfo {
+    let snap_layout_enabled = cfg!(all(target_os = "windows", feature = "snap-layout"));
     #[cfg(target_os = "macos")]
     {
         PlatformInfo {
             os: "macos",
             traffic_light_left_inset: 78.0,
             native_controls_on_left: true,
+            snap_layout_enabled,
         }
     }
     #[cfg(target_os = "windows")]
@@ -30,6 +33,7 @@ fn get_platform_info() -> PlatformInfo {
             os: "windows",
             traffic_light_left_inset: 0.0,
             native_controls_on_left: false,
+            snap_layout_enabled,
         }
     }
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
@@ -38,6 +42,7 @@ fn get_platform_info() -> PlatformInfo {
             os: "linux",
             traffic_light_left_inset: 0.0,
             native_controls_on_left: false,
+            snap_layout_enabled,
         }
     }
 }
