@@ -4,6 +4,20 @@
   "description": "Declarative React titlebar components for tauri-plugin-titlebar",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://github.com/Vkango/tauri-plugin-titlebar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vkango/tauri-plugin-titlebar.git",
+    "directory": "packages/react"
+  },
+  "keywords": [
+    "tauri",
+    "tauri-plugin",
+    "titlebar",
+    "react",
+    "windows",
+    "snap-layout"
+  ],
   "exports": {
     ".": "./src/index.ts",
     "./style.css": "./src/titlebar.css"
