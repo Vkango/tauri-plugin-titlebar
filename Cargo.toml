@@ -5,6 +5,11 @@ edition = "2021"
 links = "tauri-plugin-titlebar"
 description = "Declarative dynamic titlebar plugin for Tauri v2"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Vkango/tauri-plugin-titlebar"
+keywords = ["tauri", "tauri-plugin", "titlebar", "windows", "snap-layout"]
+categories = ["gui", "os::windows-apis"]
+exclude = ["/examples", "/packages", "/.gitignore"]
 
 [features]
 default = ["snap-layout"]
